@@ -2,6 +2,7 @@ from django.db.models import Count, Q
 from django.db.models.functions import ExtractYear
 from django.http import HttpResponse
 from django.shortcuts import redirect, get_object_or_404
+from django.views.decorators.http import require_POST
 from django.views.generic import ListView, DetailView
 
 from .models import BlogPost, Tag
@@ -16,8 +17,14 @@ def post_source(request, slug):
     )
 
 
-def discuss(request, slug):
-    post = get_object_or_404(BlogPost, slug=slug)
+@require_POST
+def discuss(request):
+    post = get_object_or_404(
+        BlogPost,
+        slug=request.POST.get("slug"),
+        published=True,
+    )
+
     if not post.discussion_url:
         post.discussion_url = github_create_discussion(post)
         post.save(update_fields=["discussion_url"])

@@ -29,9 +29,11 @@
     <script src="{% static 'functions.js' %}"></script>
 
     <nav class="post-meta">
-        <a href="{% url 'blog:discuss' post.slug %}">
-            Discuss
-        </a>
+        <form method="post" action="{% url 'blog:discuss' %}">
+            {% csrf_token %}
+            <input type="hidden" name="slug" value="{{ post.slug }}">
+            <button type="submit">Discuss</button>
+        </form>
         <span class="nav-sep"></span>
         <a href="{% url 'blog:source' post.slug %}">
             View Source
