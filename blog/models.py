@@ -37,7 +37,7 @@ class BlogPost(models.Model):
     discussion_url = models.URLField(blank=True)
     published = models.BooleanField(default=True)
     created = models.DateTimeField(default=timezone.now)
-    updated = models.DateTimeField(default=timezone.now, blank=True)
+    updated = models.DateTimeField(default=timezone.now)
     
     @property
     def summary(self):
