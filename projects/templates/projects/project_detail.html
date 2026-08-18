@@ -6,11 +6,11 @@
 
 {% block content %}
 
-    <section class="cover-image">
     {% if project.cover_image %}
-        <img src="{{ project.cover_image.url }}">
+        <section class="cover-image">
+            <img src="{{ project.cover_image.url }}">
+        </section>
     {% endif %}
-    </section>
 
     <section class="project-desc">
         {% load markdown_extras %}
