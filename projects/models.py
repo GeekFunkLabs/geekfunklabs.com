@@ -3,6 +3,13 @@ from django.urls import reverse
 from django.utils import timezone
 
 
+def project_image_path(obj, filename):
+    if isinstance(obj, ProjectImage):
+        return f"project_images/{obj.project.slug}/{filename}"
+    elif isinstance(obj, Project):
+        return f"project_images/{obj.slug}/{filename}"
+
+
 class Project(models.Model):
     name = models.CharField(max_length=200)
     slug = models.SlugField(unique=True)
@@ -18,7 +25,7 @@ class Project(models.Model):
     issue_url = models.URLField(blank=True)
 
     cover_image = models.ImageField(
-        upload_to="project_images/featured/",
+        upload_to=project_image_path,
         blank=True,
         null=True
     )
@@ -52,7 +59,7 @@ class ProjectImage(models.Model):
         related_name="gallery"
     )
 
-    image = models.ImageField(upload_to="project_images/gallery/")
+    image = models.ImageField(upload_to=project_image_path)
 
     caption = models.CharField(max_length=200, blank=True)
 

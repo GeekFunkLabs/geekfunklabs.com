@@ -11,5 +11,27 @@ class ProjectImageInline(admin.TabularInline):
 class ProjectAdmin(admin.ModelAdmin):
     prepopulated_fields = {"slug": ("name",)}
     inlines = [ProjectImageInline]
-    list_display = ["name", "status"]
+    list_display = ("name", "status")
+    fieldsets = (
+        (None, {
+            "fields": (
+                "name",
+                "slug",
+                "summary",
+                "status",
+                "cover_image",
+                "description_md",
+                "last_updated",
+            ),
+        }),
+        ("Links", {
+            "fields": (
+                "discussion_url",
+                "docs_url",
+                "source_url",
+                "store_url",
+                "issue_url",
+            ),
+        })
+    )
 

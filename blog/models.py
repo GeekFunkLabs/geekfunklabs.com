@@ -37,7 +37,7 @@ class BlogPost(models.Model):
     discussion_url = models.URLField(blank=True)
     published = models.BooleanField(default=True)
     created = models.DateTimeField(default=timezone.now)
-    updated = models.DateTimeField(default=timezone.now)
+    updated = models.DateTimeField(blank=True, null=True)
     
     @property
     def summary(self):
@@ -60,4 +60,19 @@ class BlogPost(models.Model):
         if not self.slug:
             self.slug = slugify(self.title)
         super().save(*args, **kwargs)
+
+
+class BlogImage(models.Model):
+    name = models.CharField(max_length=200)
+    image = models.ImageField(upload_to="blog_images/")
+    slug = models.SlugField(unique=True, blank=True)
+    caption = models.TextField(blank=True)
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.name)
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return self.name
 
